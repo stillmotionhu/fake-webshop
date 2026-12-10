@@ -9,11 +9,14 @@ const { status: categoriesStatus, data: categoriesData } = await useLazyFetch<
 const products: ComputedRef<Array<Product> | undefined> = computed(
   () => productsData.value?.products,
 );
+const categories: ComputedRef<Array<Category> | undefined> = computed(
+  () => categoriesData.value,
+);
 </script>
 
 <template>
   <div class="products__wrapper">
-    <ProductsSidebar :categories="categoriesData" />
+    <ProductsSidebar :categories="categories" />
 
     <section class="products__list">
       <div v-if="productsStatus === 'pending'">Loading...</div>
