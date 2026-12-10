@@ -44,7 +44,7 @@ const props = defineProps<{
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 12px;
       box-shadow:
-        0 0 32px rgba(0, 0, 0, 0.075),
+        0 0 32px rgba(0, 0, 0, 0.15),
         inset 0 1px 0 rgba(255, 255, 255, 0.5),
         inset 0 -1px 0 rgba(255, 255, 255, 0.1),
         inset 0 0 30px 5px rgba(255, 255, 255, 0.2);
