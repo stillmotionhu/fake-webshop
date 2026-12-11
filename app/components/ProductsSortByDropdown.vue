@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Directive, DirectiveArguments, DirectiveBinding } from "vue";
+import type { Directive, DirectiveBinding } from "vue";
 
 const props = defineProps<{
   selectedValue: SortByOptions;
