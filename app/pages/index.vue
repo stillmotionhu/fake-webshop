@@ -13,8 +13,15 @@ const categories: ComputedRef<Array<Category> | undefined> = computed(
   () => categoriesData.value,
 );
 
+const selectedAvailability: Ref<AvailabilityOptions> = ref("all-items");
 const selectedCategories: Ref<Array<Category>> = ref([]);
 const selectedOrderByValue: Ref<SortByOptions> = ref("rating/desc");
+
+const setSelectedAvailability = (value: AvailabilityOptions) => {
+  selectedAvailability.value = value;
+
+  console.log(selectedAvailability.value);
+};
 
 const setCategorySelection = (
   category: Category,
@@ -41,8 +48,10 @@ const setOrderByValue = (value: SortByOptions): void => {
 <template>
   <div class="products__wrapper">
     <ProductsSidebar
+      :selected-availability="selectedAvailability"
       :categories="categories"
       :selected-categories="selectedCategories"
+      @set-selected-availability="setSelectedAvailability"
       @set-category-selection="setCategorySelection"
     />
 

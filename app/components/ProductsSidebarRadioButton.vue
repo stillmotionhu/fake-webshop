@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const props = defineProps<{
+  value: AvailabilityOptions;
   label: string;
+  selectedAvailability: AvailabilityOptions;
 }>();
 </script>
 
@@ -10,12 +12,12 @@ const props = defineProps<{
       class="products__sidebar__radio-button__input"
       type="radio"
       name="availability"
-      :id="label.replaceAll(' ', '-').toLocaleLowerCase() + '-availability'"
+      :id="value"
+      :value="value"
+      :checked="selectedAvailability === value"
+      @change="$emit('setSelectedAvailability', value)"
     />
-    <label
-      class="products__sidebar__radio-button__label"
-      :for="label.replaceAll(' ', '-').toLocaleLowerCase() + '-availability'"
-    >
+    <label class="products__sidebar__radio-button__label" :for="value">
       {{ label }}
     </label>
   </div>

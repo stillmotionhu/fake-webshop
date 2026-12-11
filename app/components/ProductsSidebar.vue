@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
+  selectedAvailability: AvailabilityOptions;
   categories: Array<Category> | undefined;
   selectedCategories: Array<Category>;
 }>();
@@ -15,10 +16,26 @@ const props = defineProps<{
 
         <ul class="products__sidebar__list">
           <li class="products__sidebar__list__item">
-            <ProductsSidebarRadioButton label="All Items" />
+            <ProductsSidebarRadioButton
+              value="all-items"
+              label="All Items"
+              :selected-availability="selectedAvailability"
+              @set-selected-availability="
+                ($value: AvailabilityOptions) =>
+                  $emit('setSelectedAvailability', $value)
+              "
+            />
           </li>
           <li class="products__sidebar__list__item">
-            <ProductsSidebarRadioButton label="In Stock" />
+            <ProductsSidebarRadioButton
+              value="in-stock"
+              label="In Stock"
+              :selected-availability="selectedAvailability"
+              @set-selected-availability="
+                ($value: AvailabilityOptions) =>
+                  $emit('setSelectedAvailability', $value)
+              "
+            />
           </li>
         </ul>
       </section>
