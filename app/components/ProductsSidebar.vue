@@ -4,6 +4,17 @@ const props = defineProps<{
   categories: Array<Category> | undefined;
   selectedCategories: Array<Category>;
 }>();
+
+const AVAILABILITY_OPTIONS_ITEMS: Array<AvailabilityOptionsItem> = [
+  {
+    value: "all-items",
+    label: "All Items",
+  },
+  {
+    value: "in-stock",
+    label: "In Stock",
+  },
+];
 </script>
 
 <template>
@@ -15,21 +26,13 @@ const props = defineProps<{
         <h2 class="products__sidebar__section__title">Availability</h2>
 
         <ul class="products__sidebar__list">
-          <li class="products__sidebar__list__item">
+          <li
+            v-for="availabilityOptionsItem in AVAILABILITY_OPTIONS_ITEMS"
+            class="products__sidebar__list__item"
+          >
             <ProductsSidebarRadioButton
-              value="all-items"
-              label="All Items"
-              :selected-availability="selectedAvailability"
-              @set-selected-availability="
-                ($value: AvailabilityOptions) =>
-                  $emit('setSelectedAvailability', $value)
-              "
-            />
-          </li>
-          <li class="products__sidebar__list__item">
-            <ProductsSidebarRadioButton
-              value="in-stock"
-              label="In Stock"
+              :value="availabilityOptionsItem.value"
+              :label="availabilityOptionsItem.label"
               :selected-availability="selectedAvailability"
               @set-selected-availability="
                 ($value: AvailabilityOptions) =>
