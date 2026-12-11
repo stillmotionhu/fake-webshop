@@ -1,14 +1,9 @@
 <script setup lang="ts">
-const { status: productsStatus, data: productsData } = await useLazyFetch<{
-  products: Array<Product>;
-}>("https://dummyjson.com/products?limit=0");
 const { status: categoriesStatus, data: categoriesData } = await useLazyFetch<
   Array<Category>
 >("https://dummyjson.com/products/categories");
 
-const products: ComputedRef<Array<Product> | undefined> = computed(
-  () => productsData.value?.products,
-);
+const products: Ref<Array<Product> | undefined> = ref(undefined);
 const categories: ComputedRef<Array<Category> | undefined> = computed(
   () => categoriesData.value,
 );
@@ -40,6 +35,38 @@ const setOrderByValue = (value: SortByOptions): void => {
   selectedOrderByValue.value = value;
 };
 
+const fetchProducts = async (): Promise<void> => {
+  try {
+    const selectedOrderByValueBits = selectedOrderByValue.value.split("/");
+
+    const productsSortBy = selectedOrderByValueBits[0];
+    const productsOrderDirection = selectedOrderByValueBits[1];
+
+    const apiEndpointUrl = `https://dummyjson.com/products?sortBy=${productsSortBy}&order=${productsOrderDirection}&limit=0`;
+
+    const { data } = await useFetch<{
+      products: Array<Product>;
+      total: number;
+      skip: number;
+      limit: number;
+    }>(apiEndpointUrl, { method: "GET" });
+
+    if (!data.value) {
+      return;
+    }
+
+    if (!data.value.products) {
+      return;
+    }
+
+    products.value = data.value.products;
+  } catch (error) {
+    console.error(
+      "There was an error while we tried to load products data: " + error,
+    );
+  }
+};
+
 const filteredProducts: ComputedRef<Array<Product>> = computed(() => {
   if (!products.value) {
     return [];
@@ -66,6 +93,14 @@ const filteredProducts: ComputedRef<Array<Product>> = computed(() => {
   return productsFilteredByCategory.filter(
     (product: Product) => product.stock !== 0,
   );
+});
+
+watch([selectedOrderByValue], () => {
+  fetchProducts();
+});
+
+onMounted(() => {
+  fetchProducts();
 });
 </script>
 
@@ -96,16 +131,13 @@ const filteredProducts: ComputedRef<Array<Product>> = computed(() => {
       </header>
 
       <main class="products__list__body">
-        <div v-if="productsStatus === 'pending'">Loading...</div>
-        <template v-else>
-          <div v-if="filteredProducts.length === 0">No products found.</div>
-          <div v-else class="products__list__container">
-            <ProductPreviewBox
-              v-for="product in filteredProducts"
-              :product="product"
-            />
-          </div>
-        </template>
+        <div v-if="filteredProducts.length === 0">No products found.</div>
+        <div v-else class="products__list__container">
+          <ProductPreviewBox
+            v-for="product in filteredProducts"
+            :product="product"
+          />
+        </div>
       </main>
 
       <footer class="products__list__footer"></footer>
