@@ -19,16 +19,12 @@ const selectedOrderByValue: Ref<SortByOptions> = ref("rating/desc");
 
 const setSelectedAvailability = (value: AvailabilityOptions) => {
   selectedAvailability.value = value;
-
-  console.log(selectedAvailability.value);
 };
 
 const setCategorySelection = (
   category: Category,
   isSelected: boolean,
 ): void => {
-  console.log(isSelected);
-
   if (isSelected) {
     selectedCategories.value.push(category);
 
