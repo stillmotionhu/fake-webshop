@@ -14,6 +14,7 @@ const categories: ComputedRef<Array<Category> | undefined> = computed(
 );
 
 const selectedCategories: Ref<Array<Category>> = ref([]);
+const selectedOrderByValue: Ref<SortByOptions> = ref("rating/desc");
 
 const setCategorySelection = (
   category: Category,
@@ -31,6 +32,10 @@ const setCategorySelection = (
     (selectedCategory: Category) => selectedCategory.slug !== category.slug,
   );
 };
+
+const setOrderByValue = (value: SortByOptions): void => {
+  selectedOrderByValue.value = value;
+};
 </script>
 
 <template>
@@ -43,10 +48,18 @@ const setCategorySelection = (
 
     <section class="products__list">
       <header class="products__list__header">
-        <SelectedCategoriesChips
-          :selected-categories="selectedCategories"
-          @set-category-selection="setCategorySelection"
-        />
+        <div class="products__list__header__col">
+          <SelectedCategoriesChips
+            :selected-categories="selectedCategories"
+            @set-category-selection="setCategorySelection"
+          />
+        </div>
+        <div class="products__list__header__col">
+          <ProductsSortByDropdown
+            :selected-value="selectedOrderByValue"
+            @handle-option-selection="setOrderByValue"
+          />
+        </div>
       </header>
 
       <main class="products__list__body">
@@ -83,6 +96,11 @@ const setCategorySelection = (
     top: 32px;
     left: 0;
     z-index: 999;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
   }
 
   &__container {
