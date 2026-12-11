@@ -34,6 +34,10 @@ const roundedRating: ComputedRef<number> = computed(() => {
         >
           <img
             class="product-preview-box__thumbnail__image"
+            :class="{
+              'product-preview-box__thumbnail__image--out-of-stock':
+                product.stock === 0,
+            }"
             :src="product.thumbnail"
             :alt="product.description"
           />
@@ -135,6 +139,10 @@ const roundedRating: ComputedRef<number> = computed(() => {
   &__thumbnail {
     &__image {
       width: 100%;
+
+      &--out-of-stock {
+        filter: grayscale(100%);
+      }
     }
   }
 
