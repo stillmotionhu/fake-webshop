@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import StarIcon from "./icons/StarIcon.vue";
-
 const props = defineProps<{
   product: Product;
 }>();
@@ -50,7 +48,7 @@ const roundedRating: ComputedRef<number> = computed(() => {
           </NuxtLink>
 
           <div class="product-preview-box__rating">
-            <StarIcon class="product-preview-box__rating__icon" />
+            <IconStar class="product-preview-box__rating__icon" />
             <span class="product-preview-box__rating__number">
               {{ roundedRating }}
             </span>
@@ -93,7 +91,6 @@ const roundedRating: ComputedRef<number> = computed(() => {
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -1px 0 rgba(255, 255, 255, 0.1),
       inset 0 0 30px 5px rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
     transition: transform 0.25s cubic-bezier(0.39, 0.575, 0.565, 1);
 
     &:hover {

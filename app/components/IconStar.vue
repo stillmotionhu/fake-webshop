@@ -8,7 +8,7 @@ const props = defineProps<{
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 640"
-    :class="props.class"
+    :class="class"
     id="icon--star"
   >
     <path

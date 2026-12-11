@@ -12,20 +12,54 @@ const products: ComputedRef<Array<Product> | undefined> = computed(
 const categories: ComputedRef<Array<Category> | undefined> = computed(
   () => categoriesData.value,
 );
+
+const selectedCategories: Ref<Array<Category>> = ref([]);
+
+const setCategorySelection = (
+  category: Category,
+  isSelected: boolean,
+): void => {
+  console.log(isSelected);
+
+  if (isSelected) {
+    selectedCategories.value.push(category);
+
+    return;
+  }
+
+  selectedCategories.value = selectedCategories.value.filter(
+    (selectedCategory: Category) => selectedCategory.slug !== category.slug,
+  );
+};
 </script>
 
 <template>
   <div class="products__wrapper">
-    <ProductsSidebar :categories="categories" />
+    <ProductsSidebar
+      :categories="categories"
+      :selected-categories="selectedCategories"
+      @set-category-selection="setCategorySelection"
+    />
 
     <section class="products__list">
-      <div v-if="productsStatus === 'pending'">Loading...</div>
-      <template v-else>
-        <div v-if="typeof products === 'undefined'">No products found.</div>
-        <div v-else class="products__list__container">
-          <ProductPreviewBox v-for="product in products" :product="product" />
-        </div>
-      </template>
+      <header class="products__list__header">
+        <SelectedCategoriesChips
+          :selected-categories="selectedCategories"
+          @set-category-selection="setCategorySelection"
+        />
+      </header>
+
+      <main class="products__list__body">
+        <div v-if="productsStatus === 'pending'">Loading...</div>
+        <template v-else>
+          <div v-if="typeof products === 'undefined'">No products found.</div>
+          <div v-else class="products__list__container">
+            <ProductPreviewBox v-for="product in products" :product="product" />
+          </div>
+        </template>
+      </main>
+
+      <footer class="products__list__footer"></footer>
     </section>
   </div>
 </template>
@@ -39,12 +73,22 @@ const categories: ComputedRef<Array<Category> | undefined> = computed(
 }
 
 .products__list {
-  width: 100%;
-}
-
-.products__list__container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 32px;
+  width: 100%;
+
+  &__header {
+    position: sticky;
+    top: 32px;
+    left: 0;
+    z-index: 999;
+  }
+
+  &__container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
 }
 </style>

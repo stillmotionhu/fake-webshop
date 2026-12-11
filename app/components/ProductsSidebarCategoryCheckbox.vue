@@ -1,7 +1,17 @@
 <script setup lang="ts">
 const props = defineProps<{
   category: Category;
+  isSelected: boolean;
 }>();
+
+const selection: Ref<boolean> = ref(false);
+
+watch(
+  () => props.isSelected,
+  () => {
+    selection.value = props.isSelected;
+  },
+);
 </script>
 
 <template>
@@ -10,6 +20,8 @@ const props = defineProps<{
       class="products__sidebar__checkbox__input"
       type="checkbox"
       :id="category.slug + '-category'"
+      v-model="selection"
+      @change="$emit('update:modelValue', selection)"
     />
     <svg class="products__sidebar__checkbox__checkmark" viewBox="0 0 12 9">
       <polyline points="1 5 4 8 11 1"></polyline>

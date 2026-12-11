@@ -1,6 +1,7 @@
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   categories: Array<Category> | undefined;
+  selectedCategories: Array<Category>;
 }>();
 </script>
 
@@ -30,7 +31,19 @@ defineProps<{
             class="products__sidebar__list__item"
             v-for="category in categories"
           >
-            <ProductsSidebarCategoryCheckbox :category="category" />
+            <ProductsSidebarCategoryCheckbox
+              :category="category"
+              :is-selected="
+                selectedCategories.filter(
+                  (selectedCategory: Category) =>
+                    selectedCategory.slug === category.slug,
+                ).length > 0
+              "
+              @update:modelValue="
+                ($value: boolean) =>
+                  $emit('setCategorySelection', category, $value)
+              "
+            />
           </li>
         </ul>
       </section>
@@ -40,9 +53,6 @@ defineProps<{
 
 <style lang="scss">
 .products__sidebar {
-  position: sticky;
-  top: 32px;
-  left: 0;
   width: 400px;
   height: fit-content;
 
