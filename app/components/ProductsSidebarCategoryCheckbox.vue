@@ -73,7 +73,7 @@ watch(
       display: block;
       width: 24px;
       height: 24px;
-      background-color: rgb(32, 104, 229);
+      background-color: var(--input-accent-color);
       border-radius: 6px;
       opacity: 0;
       transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -112,6 +112,13 @@ watch(
   &__label {
     width: 100%;
     cursor: pointer;
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-delay: 0.1s;
+
+    .products__sidebar__checkbox__input:checked ~ & {
+      color: var(--input-accent-color);
+      transition-delay: 0;
+    }
   }
 }
 </style>
