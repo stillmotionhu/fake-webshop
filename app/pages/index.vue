@@ -39,6 +39,34 @@ const setCategorySelection = (
 const setOrderByValue = (value: SortByOptions): void => {
   selectedOrderByValue.value = value;
 };
+
+const filteredProducts: ComputedRef<Array<Product>> = computed(() => {
+  if (!products.value) {
+    return [];
+  }
+
+  let selectedCategoriesSlugs: Array<string> = selectedCategories.value.map(
+    (category: Category) => category.slug,
+  );
+
+  let productsFilteredByCategory: Array<Product> = [];
+
+  if (selectedCategories.value.length === 0) {
+    productsFilteredByCategory = products.value;
+  } else {
+    productsFilteredByCategory = products.value.filter((product: Product) =>
+      selectedCategoriesSlugs.includes(product.category),
+    );
+  }
+
+  if (selectedAvailability.value === "all-items") {
+    return productsFilteredByCategory;
+  }
+
+  return productsFilteredByCategory.filter(
+    (product: Product) => product.stock !== 0,
+  );
+});
 </script>
 
 <template>
@@ -70,9 +98,12 @@ const setOrderByValue = (value: SortByOptions): void => {
       <main class="products__list__body">
         <div v-if="productsStatus === 'pending'">Loading...</div>
         <template v-else>
-          <div v-if="typeof products === 'undefined'">No products found.</div>
+          <div v-if="filteredProducts.length === 0">No products found.</div>
           <div v-else class="products__list__container">
-            <ProductPreviewBox v-for="product in products" :product="product" />
+            <ProductPreviewBox
+              v-for="product in filteredProducts"
+              :product="product"
+            />
           </div>
         </template>
       </main>
