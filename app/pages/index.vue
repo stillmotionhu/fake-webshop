@@ -94,16 +94,16 @@ const filteredProducts: ComputedRef<Array<Product>> = computed(() => {
   );
 });
 
-const productsPerPage: Ref<24 | 48 | 72> = ref(24);
+const productsPerPage: Ref<"24" | "48" | "72"> = ref("24");
 const totalPages: ComputedRef<number> = computed(() =>
-  Math.ceil(filteredProducts.value.length / productsPerPage.value),
+  Math.ceil(filteredProducts.value.length / parseInt(productsPerPage.value)),
 );
 const currentPage: Ref<number> = ref(1);
 
 const productsOnCurrentPage: ComputedRef<Array<Product>> = computed(() =>
   filteredProducts.value.slice(
-    (currentPage.value - 1) * productsPerPage.value,
-    currentPage.value * productsPerPage.value,
+    (currentPage.value - 1) * parseInt(productsPerPage.value),
+    currentPage.value * parseInt(productsPerPage.value),
   ),
 );
 
@@ -177,6 +177,7 @@ onMounted(() => {
           />
         </div>
         <div class="products__list__header__col">
+          <ProductsItemsPerPageDropdown v-model:value="productsPerPage" />
           <ProductsSortByDropdown v-model:value="selectedOrderByValue" />
         </div>
       </header>
@@ -228,6 +229,12 @@ onMounted(() => {
     justify-content: space-between;
     align-items: center;
     height: 64px;
+
+    &__col {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+    }
   }
 
   &__container {

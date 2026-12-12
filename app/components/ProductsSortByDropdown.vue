@@ -32,7 +32,7 @@ const SORT_BY_OPTIONS_ITEMS: Array<SortByOptionItem> = [
 <template>
   <Dropdown v-model:value="value" :items="SORT_BY_OPTIONS_ITEMS">
     <template #trigger>
-      <div class="products__sort-by-dropdown__trigger__wrapper">
+      <div class="products__sort-by-dropdown__trigger__button">
         <div class="products__sort-by-dropdown__trigger__container">
           <span
             v-for="(_, index) in Array.from({ length: 3 })"
@@ -47,7 +47,7 @@ const SORT_BY_OPTIONS_ITEMS: Array<SortByOptionItem> = [
 
 <style lang="scss">
 .products__sort-by-dropdown__trigger {
-  &__wrapper {
+  &__button {
     position: relative;
     display: flex;
     justify-content: center;

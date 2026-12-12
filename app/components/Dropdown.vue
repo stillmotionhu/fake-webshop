@@ -2,6 +2,7 @@
 const selectedValue = defineModel<string>("value", { required: true });
 
 defineProps<{
+  label?: string;
   items: Array<IDropdownItem>;
 }>();
 
@@ -28,7 +29,15 @@ const setSelectedValue = (value: string): void => {
 <template>
   <div class="dropdown" :data-is-open="isOpen">
     <button class="dropdown__trigger" @click="toggleIsOpen()">
-      <slot name="trigger" />
+      <slot v-if="$slots.trigger" name="trigger" />
+      <div v-else class="dropdown__trigger__button">
+        <span class="dropdown__trigger__button__label">
+          <template v-if="!!label">{{ label }}</template>
+          <template v-else>{{ selectedValue }}</template>
+        </span>
+
+        <IconChevronDown class="dropdown__trigger__button__icon" />
+      </div>
     </button>
 
     <div class="dropdown__container">
@@ -55,10 +64,52 @@ const setSelectedValue = (value: string): void => {
 
 <style lang="scss">
 .dropdown {
+  position: relative;
+
   &__trigger {
     background: transparent;
     padding: 0;
     border: 0;
+
+    &__button {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      height: 64px;
+      padding: 0 16px;
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 32px;
+      box-shadow:
+        0 0 32px rgba(0, 0, 0, 0.075),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 0 30px 5px rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.44, 1.14, 0.43, 1.32);
+      transition-delay: 0.1s;
+
+      .dropdown[data-is-open="true"] & {
+        transform: scale(0.9);
+        transition-duration: 0.45s;
+        transition-delay: 0;
+      }
+
+      &__icon {
+        width: 18px;
+        fill: currentColor;
+        transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+        transition-delay: 0.1s;
+
+        .dropdown[data-is-open="true"] & {
+          transform: rotate(180deg);
+          transition-delay: 0;
+        }
+      }
+    }
   }
 
   &__container {
