@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * TO-DO: Clean up this whole page. Looks ugly as hell.
+ */
 const { status: categoriesStatus, data: categoriesData } = await useLazyFetch<
   Array<Category>
 >("https://dummyjson.com/products/categories");
@@ -21,7 +24,7 @@ const setCategorySelection = (
   isSelected: boolean,
 ): void => {
   if (isSelected) {
-    selectedCategories.value.push(category);
+    selectedCategories.value = [...selectedCategories.value, category];
 
     return;
   }
@@ -95,8 +98,63 @@ const filteredProducts: ComputedRef<Array<Product>> = computed(() => {
   );
 });
 
+const productsPerPage: Ref<24 | 48 | 72> = ref(24);
+const totalPages: ComputedRef<number> = computed(() =>
+  Math.ceil(filteredProducts.value.length / productsPerPage.value),
+);
+const currentPage: Ref<number> = ref(1);
+
+const productsOnCurrentPage: ComputedRef<Array<Product>> = computed(() =>
+  filteredProducts.value.slice(
+    (currentPage.value - 1) * productsPerPage.value,
+    currentPage.value * productsPerPage.value,
+  ),
+);
+
+const goToPreviousPage = (): void => {
+  if (currentPage.value === 1) {
+    return;
+  }
+
+  currentPage.value = currentPage.value - 1;
+};
+
+const goToNextPage = (): void => {
+  if (currentPage.value === totalPages.value) {
+    return;
+  }
+
+  currentPage.value = currentPage.value + 1;
+};
+
+const goToPage = (pageNumber: number): void => {
+  if (pageNumber < 0 || pageNumber > totalPages.value) {
+    return;
+  }
+
+  currentPage.value = pageNumber;
+};
+
+const goToFirstPage = (): void => {
+  currentPage.value = 1;
+};
+
+const scrollToTop = (): void => {
+  // Scrolling does not always happened, so we needed to wrap it inside a setTimeout function.
+  setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 0);
+};
+
 watch([selectedOrderByValue], () => {
   fetchProducts();
+});
+
+watch(currentPage, () => {
+  scrollToTop();
+});
+
+watch([selectedAvailability, selectedCategories, selectedOrderByValue], () => {
+  goToFirstPage();
+  scrollToTop();
 });
 
 onMounted(() => {
@@ -134,13 +192,21 @@ onMounted(() => {
         <div v-if="filteredProducts.length === 0">No products found.</div>
         <div v-else class="products__list__container">
           <ProductPreviewBox
-            v-for="product in filteredProducts"
+            v-for="product in productsOnCurrentPage"
             :product="product"
           />
         </div>
       </main>
 
-      <footer class="products__list__footer"></footer>
+      <footer class="products__list__footer">
+        <ProductsPagination
+          :total-pages="totalPages"
+          :current-page="currentPage"
+          @go-to-previous-page="goToPreviousPage"
+          @go-to-next-page="goToNextPage"
+          @go-to-page="goToPage"
+        />
+      </footer>
     </section>
   </div>
 </template>
@@ -175,6 +241,12 @@ onMounted(() => {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 32px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 }
 </style>
