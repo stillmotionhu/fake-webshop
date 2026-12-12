@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import useDetectOutsideClick from "~/composables/detect-outside-click";
+
 const selectedValue = defineModel<string>("value", { required: true });
 
 defineProps<{
@@ -10,6 +12,7 @@ defineSlots<{
   trigger(): any;
 }>();
 
+const dropdownRef = useTemplateRef<HTMLDivElement>("dropdown");
 const isOpen: Ref<boolean> = ref(false);
 
 const toggleIsOpen = (): void => {
@@ -24,10 +27,12 @@ const setSelectedValue = (value: string): void => {
   selectedValue.value = value;
   close();
 };
+
+useDetectOutsideClick(dropdownRef, close);
 </script>
 
 <template>
-  <div class="dropdown" :data-is-open="isOpen">
+  <div class="dropdown" ref="dropdown" :data-is-open="isOpen">
     <button class="dropdown__trigger" @click="toggleIsOpen()">
       <slot v-if="$slots.trigger" name="trigger" />
       <div v-else class="dropdown__trigger__button">
