@@ -34,10 +34,6 @@ const setCategorySelection = (
   );
 };
 
-const setOrderByValue = (value: SortByOptions): void => {
-  selectedOrderByValue.value = value;
-};
-
 const fetchProducts = async (): Promise<void> => {
   try {
     const selectedOrderByValueBits = selectedOrderByValue.value.split("/");
@@ -181,10 +177,7 @@ onMounted(() => {
           />
         </div>
         <div class="products__list__header__col">
-          <ProductsSortByDropdown
-            :selected-value="selectedOrderByValue"
-            @handle-option-selection="setOrderByValue"
-          />
+          <ProductsSortByDropdown v-model:value="selectedOrderByValue" />
         </div>
       </header>
 
