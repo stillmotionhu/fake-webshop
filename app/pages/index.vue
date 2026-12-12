@@ -148,10 +148,18 @@ watch(currentPage, () => {
   scrollToTop();
 });
 
-watch([selectedAvailability, selectedCategories, selectedOrderByValue], () => {
-  goToFirstPage();
-  scrollToTop();
-});
+watch(
+  [
+    selectedAvailability,
+    selectedCategories,
+    selectedOrderByValue,
+    productsPerPage,
+  ],
+  () => {
+    goToFirstPage();
+    scrollToTop();
+  },
+);
 
 onMounted(() => {
   fetchProducts();
