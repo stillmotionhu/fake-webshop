@@ -2,9 +2,9 @@
 /**
  * TO-DO: Clean up this whole page. Looks ugly as hell.
  */
-const { status: categoriesStatus, data: categoriesData } = await useLazyFetch<
-  Array<Category>
->("https://dummyjson.com/products/categories");
+const { data: categoriesData } = await useLazyFetch<Array<Category>>(
+  "https://dummyjson.com/products/categories",
+);
 
 const products: Ref<Array<Product> | undefined> = ref(undefined);
 const categories: ComputedRef<Array<Category> | undefined> = computed(
@@ -71,7 +71,7 @@ const filteredProducts: ComputedRef<Array<Product>> = computed(() => {
     return [];
   }
 
-  let selectedCategoriesSlugs: Array<string> = selectedCategories.value.map(
+  const selectedCategoriesSlugs: Array<string> = selectedCategories.value.map(
     (category: Category) => category.slug,
   );
 
@@ -195,6 +195,7 @@ onMounted(() => {
         <div v-else class="products__list__container">
           <ProductPreviewBox
             v-for="product in productsOnCurrentPage"
+            :key="product.id"
             :product="product"
           />
         </div>
