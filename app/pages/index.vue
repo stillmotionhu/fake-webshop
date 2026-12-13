@@ -250,6 +250,24 @@ onMounted(() => {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 32px;
+
+    @media only screen and (max-width: 1600px) {
+      & {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media only screen and (max-width: 900px) {
+      & {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media only screen and (max-width: 600px) {
+      & {
+        grid-template-columns: none;
+      }
+    }
   }
 
   &__footer {

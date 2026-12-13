@@ -76,6 +76,10 @@ const AVAILABILITY_OPTIONS_ITEMS: Array<AvailabilityOptionsItem> = [
   width: 400px;
   height: fit-content;
 
+  @media only screen and (max-width: 1200px) {
+    display: none;
+  }
+
   &__section {
     &__title {
       margin: 16px 0;
